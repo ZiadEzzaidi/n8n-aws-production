@@ -13,15 +13,9 @@ n8n stores two kinds of things a business cannot afford to lose: its workflows, 
 
 ## Architecture
 
-```
-Browser ──HTTPS 443──▶ [Security group: 80 + 443 only] ──▶ EC2 t3.micro (Amazon Linux 2023, Docker)
-                                                              │
-                                     Caddy (Let's Encrypt) ──▶ n8n 2.42.6 ──▶ PostgreSQL 16
-                                                              │
-                         reads 2 secrets at start ◀── SSM Parameter Store (SecureString)
+![Architecture: visitors reach n8n over HTTPS through Caddy on an EC2 server; secrets come from SSM Parameter Store; administration goes through Systems Manager, with no SSH](docs/architecture.png)
 
-Admin from the laptop ──AWS Systems Manager──▶ server   (no SSH port)
-```
+Editable source: [`docs/architecture.drawio`](docs/architecture.drawio) (open it in [draw.io](https://app.diagrams.net)).
 
 ## What was built
 
